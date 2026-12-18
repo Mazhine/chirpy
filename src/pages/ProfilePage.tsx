@@ -19,7 +19,7 @@ export function ProfilePage() {
   const { username } = useParams<{ username: string }>();
   const { user } = useAuth();
   const { data: posts = [], isPending } = usePosts();
-  const { data: followedIds = [] } = useFollows();
+  const { data: followedIds = [] } = useFollows(username);
   const toggleLike = useToggleLike();
   const updatePost = useUpdatePost();
   const deletePost = useDeletePost();

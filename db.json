@@ -36,5 +36,15 @@
       "likes": 3,
       "comments": 0
     }
+  ],
+  "follows": [
+    {
+      "followerId": "u-355be5",
+      "followingId": "u-1"
+    },
+    {
+      "followerId": "u-355be5",
+      "followingId": "u-2"
+    }
   ]
 }

@@ -4,11 +4,12 @@ import { apiFetch } from "../api/client";
 /**
  * Récupère la liste des IDs des utilisateurs suivis par l'utilisateur connecté.
  */
-export function useFollows() {
+export function useFollows(username?: string) {
   return useQuery({
-    queryKey: ["follows"],
+    queryKey: ["follows", username ?? "me"],
     queryFn: async ({ signal }): Promise<string[]> => {
-      const res = await apiFetch("/follows", { signal });
+      const path = username ? `/follows?username=${encodeURIComponent(username)}` : "/follows";
+      const res = await apiFetch(path, { signal });
       return res.json();
     },
   });

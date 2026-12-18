@@ -143,7 +143,12 @@ const server = http.createServer(async (req, res) => {
 
   // --- FOLLOWS ---
   if (req.method === "GET" && url.pathname === "/follows") {
-    const ids = db.follows.filter((f) => f.followerId === user.id).map((f) => f.followingId);
+    const targetUsername = url.searchParams.get("username");
+    const targetUser = targetUsername
+      ? db.users.find((u) => u.username === targetUsername)
+      : user;
+    if (!targetUser) return send(res, 200, []);
+    const ids = db.follows.filter((f) => f.followerId === targetUser.id).map((f) => f.followingId);
     return send(res, 200, ids);
   }
 
