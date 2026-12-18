@@ -19,6 +19,15 @@
   ],
   "posts": [
     {
+      "id": "p-fdb3e5",
+      "kind": "text",
+      "authorId": "u-355be5",
+      "content": "sdsdsdsd",
+      "createdAt": "2026-12-18T09:56:19.031Z",
+      "likes": 0,
+      "comments": 0
+    },
+    {
       "id": "p-f9a474",
       "kind": "text",
       "authorId": "u-355be5",
@@ -40,11 +49,7 @@
   "follows": [
     {
       "followerId": "u-355be5",
-      "followingId": "u-1"
-    },
-    {
-      "followerId": "u-355be5",
-      "followingId": "u-2"
+      "followingId": "u-3"
     }
   ]
 }
