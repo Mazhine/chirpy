@@ -31,10 +31,13 @@ function readDb() {
           comments: 0,
         },
       ],
+      follows: [],
     };
     fs.writeFileSync(DB_PATH, JSON.stringify(initial, null, 2));
   }
-  return JSON.parse(fs.readFileSync(DB_PATH, "utf-8"));
+  const db = JSON.parse(fs.readFileSync(DB_PATH, "utf-8"));
+  if (!db.follows) db.follows = [];
+  return db;
 }
 
 function writeDb(db) {
@@ -137,6 +140,25 @@ const server = http.createServer(async (req, res) => {
 
   const user = getUserFromAuth(req, db);
   if (!user) return send(res, 401, { error: "Non authentifié" });
+
+  // --- FOLLOWS ---
+  if (req.method === "GET" && url.pathname === "/follows") {
+    const ids = db.follows.filter((f) => f.followerId === user.id).map((f) => f.followingId);
+    return send(res, 200, ids);
+  }
+
+  const followMatch = url.pathname.match(/^\/users\/([^/]+)\/follow$/);
+  if (req.method === "POST" && followMatch) {
+    const targetId = followMatch[1];
+    const idx = db.follows.findIndex((f) => f.followerId === user.id && f.followingId === targetId);
+    if (idx === -1) {
+      db.follows.push({ followerId: user.id, followingId: targetId });
+    } else {
+      db.follows.splice(idx, 1);
+    }
+    writeDb(db);
+    return send(res, 200, { following: idx === -1 });
+  }
 
   if (req.method === "POST" && url.pathname === "/posts") {
     const { content } = await readBody(req);

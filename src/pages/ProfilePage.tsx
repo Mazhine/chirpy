@@ -6,6 +6,7 @@ import { SuggestionList } from "../components/SuggestionList";
 import { useAuth } from "../context/AuthContext";
 import { users } from "../data/seed";
 import { useDeletePost } from "../hooks/useDeletePost";
+import { useFollows } from "../hooks/useFollows";
 import { usePosts } from "../hooks/usePosts";
 import { useToggleLike } from "../hooks/useToggleLike";
 import { useUpdatePost } from "../hooks/useUpdatePost";
@@ -18,11 +19,13 @@ export function ProfilePage() {
   const { username } = useParams<{ username: string }>();
   const { user } = useAuth();
   const { data: posts = [], isPending } = usePosts();
+  const { data: followedIds = [] } = useFollows();
   const toggleLike = useToggleLike();
   const updatePost = useUpdatePost();
   const deletePost = useDeletePost();
 
   const userPosts = posts.filter((p) => p.author.username === username);
+  const followedUsers = users.filter((u) => followedIds.includes(u.id));
 
   return (
     <Layout header={<Header />} sidebar={<SuggestionList users={users} />}>
@@ -30,6 +33,22 @@ export function ProfilePage() {
         <Link to="/">← Retour au fil</Link>
         <h2>Profil de @{username}</h2>
       </div>
+      <section className="suggestions" style={{ marginBottom: "1rem" }}>
+        <h3>Abonnements ({followedUsers.length})</h3>
+        {followedUsers.length === 0 ? (
+          <p style={{ margin: 0, color: "#6b7280" }}>Aucun abonnement pour l'instant.</p>
+        ) : (
+          <ul className="suggestions__list">
+            {followedUsers.map((u) => (
+              <li key={u.id}>
+                <Link to={`/profile/${u.username}`}>
+                  {u.displayName} (@{u.username})
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
       {isPending ? (
         <p>Chargement…</p>
       ) : (
