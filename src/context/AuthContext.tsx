@@ -30,6 +30,7 @@ interface AuthValue {
   user: User | null;
   status: "loading" | "anon" | "authed";
   login: (username: string, password: string) => Promise<void>;
+  register: (username: string, password: string, displayName: string) => Promise<void>;
   logout: () => void;
 }
 
@@ -81,6 +82,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     dispatch({ type: "login", user, token });
   }
 
+  async function register(username: string, password: string, displayName: string) {
+    const res = await apiFetch("/auth/register", {
+      method: "POST",
+      body: JSON.stringify({ username, password, displayName }),
+    });
+    const { token, user } = (await res.json()) as { token: string; user: User };
+    localStorage.setItem(TOKEN_KEY, token);
+    dispatch({ type: "login", user, token });
+  }
+
   function logout() {
     localStorage.removeItem(TOKEN_KEY);
     dispatch({ type: "logout" });
@@ -89,7 +100,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const user = state.status === "authed" ? state.user : null;
 
   return (
-    <AuthContext.Provider value={{ user, status: state.status, login, logout }}>
+    <AuthContext.Provider value={{ user, status: state.status, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );

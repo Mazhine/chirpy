@@ -1,0 +1,40 @@
+{
+  "users": [
+    {
+      "id": "u-1",
+      "username": "alice",
+      "password": "alice123",
+      "displayName": "Alice Martin",
+      "avatarUrl": "",
+      "bio": "Dev front-end."
+    },
+    {
+      "id": "u-355be5",
+      "username": "mazine",
+      "password": "mazine123",
+      "displayName": "CHATER Mazine",
+      "avatarUrl": "",
+      "bio": "Nouveau sur Chirpy."
+    }
+  ],
+  "posts": [
+    {
+      "id": "p-f9a474",
+      "kind": "text",
+      "authorId": "u-355be5",
+      "content": "test hey nooo",
+      "createdAt": "2026-12-18T08:55:34.953Z",
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "p-1",
+      "kind": "text",
+      "authorId": "u-1",
+      "content": "Bienvenue sur Chirpy avec base de données JSON !",
+      "createdAt": "2026-12-18T08:55:25.633Z",
+      "likes": 3,
+      "comments": 0
+    }
+  ]
+}
